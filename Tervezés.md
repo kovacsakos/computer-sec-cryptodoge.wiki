@@ -15,3 +15,11 @@ A rendszer által nyújtott interfészek a következzők:
 * **CAFF fájlhoz megjegyzés írása**: A felhasználók és az adminisztrátorok ezt az interfész használva tudnak adott CAFF fájlhoz megjegyzést fűzni.
 * **Megjegyzés módosítása**: Az adminisztrátorok ezt az interfész használva tudnak megjegyzést módosítani.
 * **Megjegyzés törlése**: Az adminisztrátorok ezt az interfész használva tudnak megjegyzést törölni.
+
+A felhasználói és személyes adatokat a felhasználói adatbázisban tároljuk. Az adatok kezeléséhez egy különálló logikai komponenst fogunk megvalósítani. A  CAFF fájlokhoz tartozó adatok (tagek, commentek...) tárolása és kezelése ugyanilyen séma szerint lesz implementálva. A CAFF kezelő komponensnek ismernie kell a felhasználó szerepköreit, mert csak ennek tudatában dönthet arról, hogy mely műveletek engedélyezettek az adott felhasználó számára. A szerepköröket a Felhasználói adatkezelőtől kérdezheti le egy interfészen keresztül. Mindkét komponens naplózza is az általa végzett tevékenységeket. A biztonsági követelményeket a diagramon UMLsec segítségével tüntettük fel.
+
+## A rendszer viselkedése
+
+A viselkedés bemutatásához minden use-case-hez külön szekvencia diagramot készítettünk.
+
+
