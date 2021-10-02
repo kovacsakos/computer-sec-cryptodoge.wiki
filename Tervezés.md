@@ -22,4 +22,20 @@ A felhasználói és személyes adatokat a felhasználói adatbázisban tárolju
 
 A viselkedés bemutatásához minden use-case-hez külön szekvencia diagramot készítettünk.
 
+![](https://raw.githubusercontent.com/kovacsakos/computer-sec-cryptodoge/main/docs/diagrams/sequence/Regisztr%C3%A1ci%C3%B3.svg)
 
+![](https://raw.githubusercontent.com/kovacsakos/computer-sec-cryptodoge/main/docs/diagrams/sequence/Bel%C3%A9p%C3%A9s.svg)
+
+![](https://raw.githubusercontent.com/kovacsakos/computer-sec-cryptodoge/main/docs/diagrams/sequence/CAFF%20felt%C3%B6lt%C3%A9s.svg)
+
+![](https://raw.githubusercontent.com/kovacsakos/computer-sec-cryptodoge/main/docs/diagrams/sequence/CAFF%20let%C3%B6lt%C3%A9s.svg)
+
+![](https://raw.githubusercontent.com/kovacsakos/computer-sec-cryptodoge/main/docs/diagrams/sequence/CAFF%20keres%C3%A9s.svg)
+
+![](https://raw.githubusercontent.com/kovacsakos/computer-sec-cryptodoge/main/docs/diagrams/sequence/CAFF%20t%C3%B6rl%C3%A9se.svg)
+
+![](https://raw.githubusercontent.com/kovacsakos/computer-sec-cryptodoge/main/docs/diagrams/sequence/CAFF%20megjegyz%C3%A9s%20%C3%ADr%C3%A1sa.svg)
+
+![](https://raw.githubusercontent.com/kovacsakos/computer-sec-cryptodoge/main/docs/diagrams/sequence/Megjegyz%C3%A9s%20m%C3%B3dos%C3%ADt%C3%A1sa.svg)
+
+![](https://raw.githubusercontent.com/kovacsakos/computer-sec-cryptodoge/main/docs/diagrams/sequence/Megjegyz%C3%A9s%20t%C3%B6rl%C3%A9se.svg)
