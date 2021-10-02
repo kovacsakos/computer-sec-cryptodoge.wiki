@@ -1,1 +1,1 @@
-Welcome to the computer-sec-cryptodoge wiki!
+### [1. Tervezés](https://github.com/kovacsakos/computer-sec-cryptodoge/wiki/Tervez%C3%A9s)
