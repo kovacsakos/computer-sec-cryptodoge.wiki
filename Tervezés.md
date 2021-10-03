@@ -1,6 +1,6 @@
 # Architektúra tervek
-## Use Case-ek
-### Követelmények: 
+## Követelmények
+### Use Case-ek
 A rendszer működését tekintve a következő követelmények kerültek meghatározásra.
 Funkcionalitás:
 * felhasználóknak kell tudni regisztrálni (email, jelszó (password policy...), felhasználónév+captcha) és belépni (5ször elrontja kitiltja adott időre) 
@@ -16,11 +16,53 @@ Szerver oldali funkciókövetelmények
 Kliens oldali követelmények 
 * vagy egy webes vagy iOS vagy Android implementáció 
 
-## Use Case diagramok
+### Use Case diagramok
 A rendszer use case-eit felhasználva két use case diagramot lehet konstruálni. Egy mutatja a felhasználók use case-eit, illetve a másik mutatja az adminok use case-eit. Ezek a következő ábrákon láthatóak:
 
 ![](https://github.com/kovacsakos/computer-sec-cryptodoge/blob/main/docs/diagrams/useCases/AdminUseCases.svg)
 ![](https://github.com/kovacsakos/computer-sec-cryptodoge/blob/main/docs/diagrams/useCases/UserUseCases.svg)
+
+## Biztonsági követelmények
+A use case-ek elemzéséből fel lehet vázolni a rendszer adatfolyam diagramját, hogy jobban tudjuk a rendszertervet a biztonsági követelmények szempontjából elemezni. A diagram a következő:
+![](https://github.com/kovacsakos/computer-sec-cryptodoge/blob/main/docs/diagrams/dataFlow/dataFlow.png)
+Az adatfolyam diagram felvázolása után, a STRIDE keretrendszert felhasználva tudunk biztonsági kockázatokat meghatározni. A keretrendszer szerint a következő kockázatok kerültek meghatározásra:
+1. Spoofing
+    * Támadó felhasználót személyesít meg
+    * Támadó adminisztrátort személyesít meg
+2.  Tampering
+    * Támadó MIM attackot alkalmaz, amikor a felhasználó szerverre tölt fel fájlt, ezzel módosítva az eredeti fájl tartalmát, potenciálisan kártékony szoftvert juttatva annak a felhasználónak az eszközére, amely letölti a fájlt, vagy kártékony szoftvert juttatva a webszerverre. 
+3. Repudiation
+    * Az adminisztrátor kitöröl egy fájlt, naplózás nélkül
+    * Sorozatos sikertelen belépési kísérletek nem kerülnek naplózásra, emiatt nem tudjuk kizárni a felhasználót (adott időre)
+4. Information Leakage
+    * Felhasználók e-mail címei kiszivárognak
+    * Denial of Service
+    * Támadó túlterheli a webszervert folyamatos bejelentkezési/regisztrációs kérésekkel
+5. Elevation of privilige
+    * Egy felhasználó kihasználja azt, hogy az alkalmazásban van natív komponens, és memória korrupció alapú támadást hajt végre, ezzel megpróbálva adminisztrátori jogokat szerezni, vagy egy új, általa meghatározott jelszóval rendelkező admin fiókot létrehozni.
+
+A biztonsági követelményeket tekintve a következőek kerültek meghatározásra:
+1. Bizalmasság (confidentiality)
+    * A felhasználók személyes adatait (email cím) csak az adott felhasználók és az admin felhasználók láthassák.
+2. Integritás (integrity)
+    * Csak az admin felhasználók módosíthatnak vagy törölhetnek kommentet és feltöltött fájlt.
+A felhasználók csak CAFF formátumú fájlt tudnak feltölteni.
+3. Elérhetőség (availability)
+    * A rendszer felhasználói és adminjai bármikor a jogosultságainak megfelelő tevékenységeket végezhetnek, a rendszer működése közben.
+4. Autentikáció (authentication)
+    * A felhasználók és adminok csak bejelentkezés után használhatják a rendszert.
+    * A felhasználói fiókok a regisztráció során jönnek létre. Az admin felhasználók előre definiáltak.
+5. Autorizáció (authorization)
+Az adatok módosítása és törlése adminisztrátori szerepkörhöz kötött tevékenységek. Minden más tevékenység elérhető bejelentkezés után.
+6. Auditálás (auditing)
+
+    A felhasználók és adminok tevékenységét naplózni kell:
+    * Bejelentkezési próbálkozások
+    * Sikeres bejelentkezés
+    * Kitiltások
+    * Regisztráció
+    * Adatműveletek
+
 
 ## Komponens diagram
 
