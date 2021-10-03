@@ -1,9 +1,26 @@
 # Architektúra tervek
-## Use Case diagram
+## Use Case-ek
+### Követelmények: 
+A rendszer működését tekintve a következő követelmények kerültek meghatározásra.
+Funkcionalitás:
+* felhasználóknak kell tudni regisztrálni (email, jelszó (password policy...), felhasználónév+captcha) és belépni (5ször elrontja kitiltja adott időre) 
+* felhasználóknak kell tudni CAFF fájlt feltölteni, letölteni, keresni (keresés Tagek és Caption alapján) 
+* felhasználóknak kell tudni CAFF fájlhoz megjegyzést hozzáfűzni 
+* a rendszerben legyen adminisztrátor felhasználó, aki tud adatokat módosítani, törölni (megjegyzést törölni, szerkeszteni, fájlt törölni) 
 
+Szerver oldali funkciókövetelmények 
+* CAFF feldolgozási képesség 
+* teljesítménymegfontolásokból C/C++ nyelven kell implementálni 
+* feladat: a CAFF fájlból egy előnézet generálása a webshopban megjelenítéshez 
+
+Kliens oldali követelmények 
+* vagy egy webes vagy iOS vagy Android implementáció 
+
+## Use Case diagramok
 A rendszer use case-eit felhasználva két use case diagramot lehet konstruálni. Egy mutatja a felhasználók use case-eit, illetve a másik mutatja az adminok use case-eit. Ezek a következő ábrákon láthatóak:
-![](https://github.com/kovacsakos/computer-sec-cryptodoge/blob/main/docs/diagrams/useCases/adminUseCases.svg)
-![](https://github.com/kovacsakos/computer-sec-cryptodoge/blob/main/docs/diagrams/useCases/userUseCases.svg)
+
+![](https://github.com/kovacsakos/computer-sec-cryptodoge/blob/main/docs/diagrams/useCases/AdminUseCases.svg)
+![](https://github.com/kovacsakos/computer-sec-cryptodoge/blob/main/docs/diagrams/useCases/UserUseCases.svg)
 
 ## Komponens diagram
 
