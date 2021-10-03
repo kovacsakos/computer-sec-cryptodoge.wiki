@@ -1,4 +1,10 @@
 # Architektúra tervek
+## Use Case diagram
+
+A rendszer use case-eit felhasználva két use case diagramot lehet konstruálni. Egy mutatja a felhasználók use case-eit, illetve a másik mutatja az adminok use case-eit. Ezek a következő ábrákon láthatóak:
+![](https://github.com/kovacsakos/computer-sec-cryptodoge/blob/main/docs/diagrams/useCases/adminUseCases.svg)
+![](https://github.com/kovacsakos/computer-sec-cryptodoge/blob/main/docs/diagrams/useCases/userUseCases.svg)
+
 ## Komponens diagram
 
 A rendszer komponenseit az alábbi ábra szemlélteti.
