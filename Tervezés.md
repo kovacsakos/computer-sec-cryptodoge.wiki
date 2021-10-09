@@ -105,7 +105,8 @@ A viselkedés bemutatásához minden use-case-hez külön szekvencia diagramot k
 
 ![](https://raw.githubusercontent.com/kovacsakos/computer-sec-cryptodoge/main/docs/diagrams/sequence/Megjegyz%C3%A9s%20t%C3%B6rl%C3%A9se.svg)
 
-# Architektúra tervek
+# Tesztelési tervek
+
 ## Funkcionalitás
 Funkcionális követelményeknek való megfelelést programunk Unit és Integrációs tesztek megvalósításával fogja biztosítani.
 
