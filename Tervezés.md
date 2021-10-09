@@ -107,6 +107,13 @@ A viselkedés bemutatásához minden use-case-hez külön szekvencia diagramot k
 
 # Architektúra tervek
 ## Funkcionalitás
-### asd
-asd
+Funkcionális követelményeknek való megfelelést programunk Unit és Integrációs tesztek megvalósításával fogja biztosítani.
+
+Törekszünk a legnagyobb elérhető kódlefedettségre, így biztosítva a minőséget. Illetve a manuális tesztelés is részét fogja képezni az ellenőrzésnek.
+
 ## Biztonság
+A programunk biztonságát statikus és dinamikus analízist megvalosító eszközök segítségével fogjuk biztosítani. A natív komponensen, a frontend és a backend rendszerünkön egyaránt futtatni fogjuk a SonarCloud-ot. CDCI jegyében minden commit után a SonarCloud leennerőzi a frissen felkerült kódot ezzel is biztosítva az alkalmazásunk biztonságosságát. A [SonarCloud](https://sonarcloud.io/features) számos eszközt nyújt a biztonságosság növelésére. A natív komponensben pedig [Valgrind](https://www.valgrind.org/)-ot és fuzzolást fogunk használni.
+
+Természetesen a biztonság megvalósításához követni fogjuk a különböző keretrendszerek által ajánlott eljárásokat. Szerencsére a frontendet megvalósító Angular keretrendszer és a backendet megvalósító .Net keretrendszer is rendelkezik Security Guideline-okkal. Ezeket követve törekszünk az alkalmazásunk biztonsági szintjének növelésére.
+Angular Security: [https://angular.io/guide/security](https://angular.io/guide/security)
+Microsoft Secure Coding Guidelines: [https://docs.microsoft.com/en-us/dotnet/standard/security/secure-coding-guidelines](https://docs.microsoft.com/en-us/dotnet/standard/security/secure-coding-guidelines)
