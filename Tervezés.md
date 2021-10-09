@@ -104,3 +104,9 @@ A viselkedés bemutatásához minden use-case-hez külön szekvencia diagramot k
 ![](https://raw.githubusercontent.com/kovacsakos/computer-sec-cryptodoge/main/docs/diagrams/sequence/Megjegyz%C3%A9s%20m%C3%B3dos%C3%ADt%C3%A1sa.svg)
 
 ![](https://raw.githubusercontent.com/kovacsakos/computer-sec-cryptodoge/main/docs/diagrams/sequence/Megjegyz%C3%A9s%20t%C3%B6rl%C3%A9se.svg)
+
+# Architektúra tervek
+## Funkcionalitás
+### asd
+asd
+## Biztonság
