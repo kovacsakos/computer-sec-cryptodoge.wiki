@@ -3,18 +3,18 @@
 ### Use Case-ek
 A rendszer működését tekintve a következő követelmények kerültek meghatározásra.
 Funkcionalitás:
-* felhasználóknak kell tudni regisztrálni (email, jelszó (password policy...), felhasználónév+captcha) és belépni (5ször elrontja kitiltja adott időre) 
+* felhasználóknak kell tudni regisztrálni (e-mail, kellően bonyolult jelszó, felhasználónév + captcha) és belépni (5-szöri sikertelen belépés esetén a felhasználó kitiltásara kerül adott időre) 
 * felhasználóknak kell tudni CAFF fájlt feltölteni, letölteni, keresni (keresés Tagek és Caption alapján) 
 * felhasználóknak kell tudni CAFF fájlhoz megjegyzést hozzáfűzni 
 * a rendszerben legyen adminisztrátor felhasználó, aki tud adatokat módosítani, törölni (megjegyzést törölni, szerkeszteni, fájlt törölni) 
 
 Szerver oldali funkciókövetelmények 
 * CAFF feldolgozási képesség 
-* teljesítménymegfontolásokból C/C++ nyelven kell implementálni 
+* teljesítménymegfontolásokból C++ nyelven fogjuk implementálni 
 * feladat: a CAFF fájlból egy előnézet generálása a webshopban megjelenítéshez 
 
 Kliens oldali követelmények 
-* vagy egy webes vagy iOS vagy Android implementáció 
+* webes Angular klienst készítünk az alkalmazáshoz 
 
 ### Use Case diagramok
 A rendszer use case-eit felhasználva két use case diagramot lehet konstruálni. Egy mutatja a felhasználók use case-eit, illetve a másik mutatja az adminok use case-eit. Ezek a következő ábrákon láthatóak:
@@ -113,8 +113,8 @@ Funkcionális követelményeknek való megfelelést programunk Unit és Integrá
 Törekszünk a legnagyobb elérhető kódlefedettségre, így biztosítva a minőséget. Illetve a manuális tesztelés is részét fogja képezni az ellenőrzésnek.
 
 ## Biztonság
-A programunk biztonságát statikus és dinamikus analízist megvalosító eszközök segítségével fogjuk biztosítani. A natív komponensen, a frontend és a backend rendszerünkön egyaránt futtatni fogjuk a SonarCloud-ot. CDCI jegyében minden commit után a SonarCloud leennerőzi a frissen felkerült kódot ezzel is biztosítva az alkalmazásunk biztonságosságát. A [SonarCloud](https://sonarcloud.io/features) számos eszközt nyújt a biztonságosság növelésére. A natív komponensben pedig [Valgrind](https://www.valgrind.org/)-ot és fuzzolást fogunk használni.
+A programunk biztonságát statikus és dinamikus analízist megvalósító eszközök segítségével fogjuk biztosítani. A natív komponensen, a frontenden és a backend rendszerünkön egyaránt futtatni fogjuk a SonarCloud-ot, melyet a CI rendszerbe is integráltunk. Így minden commit után a SonarCloud leellenőrzi a frissen felkerült kódot, biztonsági szempontból is hasznos tanácsokat nyújtva, biztosítva a megfelelő kódminőségét. A natív komponensben pedig [Valgrind](https://www.valgrind.org/)-ot és fuzzolást fogunk használni.
 
-Természetesen a biztonság megvalósításához követni fogjuk a különböző keretrendszerek által ajánlott eljárásokat. Szerencsére a frontendet megvalósító Angular keretrendszer és a backendet megvalósító .Net keretrendszer is rendelkezik Security Guideline-okkal. Ezeket követve törekszünk az alkalmazásunk biztonsági szintjének növelésére.
+A biztonság megvalósításához követni fogjuk a különböző keretrendszerek által ajánlott eljárásokat. A frontendet megvalósító Angular keretrendszer és a backendet megvalósító .NET keretrendszer is rendelkezik Security Guideline-okkal. Ezeket követve törekszünk az alkalmazásunk biztonsági szintjének növelésére.
 * Angular Security: [https://angular.io/guide/security](https://angular.io/guide/security)
 * Microsoft Secure Coding Guidelines: [https://docs.microsoft.com/en-us/dotnet/standard/security/secure-coding-guidelines](https://docs.microsoft.com/en-us/dotnet/standard/security/secure-coding-guidelines)
