@@ -11,7 +11,7 @@ Funkcionalitás:
 Szerver oldali funkciókövetelmények 
 * CAFF feldolgozási képesség 
 * teljesítménymegfontolásokból C++ nyelven fogjuk implementálni 
-* feladat: a CAFF fájlból egy előnézet generálása a webshopban megjelenítéshez 
+* a CAFF fájlból egy előnézet generálása a webshopban megjelenítéshez 
 
 Kliens oldali követelmények 
 * webes Angular klienst készítünk az alkalmazáshoz 
