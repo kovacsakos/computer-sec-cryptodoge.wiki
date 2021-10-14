@@ -34,10 +34,9 @@ Az adatfolyam diagram felvázolása után, a STRIDE keretrendszert felhasználva
 3. Repudiation
     * Az adminisztrátor kitöröl egy fájlt, naplózás nélkül
     * Sorozatos sikertelen belépési kísérletek nem kerülnek naplózásra, emiatt nem tudjuk kizárni a felhasználót (adott időre)
+    * Az admimisztrátor a teljes hozzáférési jogával visszaélve olyan műveletet hajt végre, amely nem felel meg a rendszer általános szabályzatának
 4. Information Leakage
     * Felhasználók e-mail címei kiszivárognak
-    * Denial of Service
-    * Támadó túlterheli a webszervert folyamatos bejelentkezési/regisztrációs kérésekkel
 5. Elevation of privilige
     * Egy felhasználó kihasználja azt, hogy az alkalmazásban van natív komponens, és memória korrupció alapú támadást hajt végre, ezzel megpróbálva adminisztrátori jogokat szerezni, vagy egy új, általa meghatározott jelszóval rendelkező admin fiókot létrehozni.
 
@@ -53,7 +52,7 @@ A felhasználók csak CAFF formátumú fájlt tudnak feltölteni.
     * A felhasználók és adminok csak bejelentkezés után használhatják a rendszert.
     * A felhasználói fiókok a regisztráció során jönnek létre. Az admin felhasználók előre definiáltak.
 5. Autorizáció (authorization)
-Az adatok módosítása és törlése adminisztrátori szerepkörhöz kötött tevékenységek. Minden más tevékenység elérhető bejelentkezés után.
+    * Az adatok módosítása és törlése adminisztrátori szerepkörhöz kötött tevékenységek. Minden más tevékenység elérhető bejelentkezés után.
 6. Auditálás (auditing)
 
     A felhasználók és adminok tevékenységét naplózni kell:
@@ -63,6 +62,13 @@ Az adatok módosítása és törlése adminisztrátori szerepkörhöz kötött t
     * Regisztráció
     * Adatműveletek
 
+A biztonsági követelményekből lehet származtatni biztonsági mechanizmusokat:
+* Autentikációs megchanizmus: A rendszer összes felhasználójának be kell jelentkeznie ahhoz, hogy műveleteket hajthasson végre. A webböngészőn keresztüli elérést tekintve a rendszer jelszó alapú autentikációt valósít meg.
+*  A rendszerben kétféle szerepkör létezik, amelyek meghatározzák azt, hogy mire jogosultak. Az autorizációs mechanizmusnak ellenőriznie kell, hogy az adott felhasználónak milyen akciókhoz van jogosultsága
+*  A felhasználók, és a rendszer közti kommunikációt biztonságos kommunikációs csatornán kell megvalósítani, amely ellenálló a különféle spoofing és tampering támadásoknak
+*  Az adminisztrátorok elszámoltathatósága végett, minden felhasználó/adminisztrátor minden műveletét naplózni kell
+*  A felhasználók és a rendszer közti adatátvitelt titkosítani kell, illetve a felhasználók jelszavait hashelve és sózva kell tárolni, illetve a jelszavak tartalmára is megkötéseket adunk meg: legalább 8 karakter hosszú, illetve tartalmaznia kell kis- és nagybetűt is
+*  A natív komponenst úgy kell fordítani, hogy a control flow integritás ellenőrzést belefordítsa a fordító, illetve minél inkább törekedni kell arra, hogy a stack helyett a heap-re allokálódjon a legtöbb változó
 
 ## Komponens diagram
 
