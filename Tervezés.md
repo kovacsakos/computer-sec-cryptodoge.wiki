@@ -119,7 +119,7 @@ Funkcionális követelményeknek való megfelelést programunk Unit és Integrá
 Törekszünk a legnagyobb elérhető kódlefedettségre, így biztosítva a minőséget. Illetve a manuális tesztelés is részét fogja képezni az ellenőrzésnek.
 
 ## Biztonság
-A programunk biztonságát statikus és dinamikus analízist megvalósító eszközök segítségével fogjuk biztosítani. A natív komponensen, a frontenden és a backend rendszerünkön egyaránt futtatni fogjuk a SonarCloud-ot, melyet a CI rendszerbe is integráltunk. Így minden commit után a SonarCloud leellenőrzi a frissen felkerült kódot, biztonsági szempontból is hasznos tanácsokat nyújtva, biztosítva a megfelelő kódminőségét. A natív komponensben pedig [Valgrind](https://www.valgrind.org/)-ot és fuzzolást fogunk használni.
+A programunk biztonságát statikus és dinamikus analízist megvalósító eszközök segítségével fogjuk biztosítani. A natív komponensen, a frontenden és a backend rendszerünkön egyaránt futtatni fogjuk a SonarCloud-ot, melyet a CI rendszerbe is integráltunk. Így minden commit után a SonarCloud leellenőrzi a frissen felkerült kódot, biztonsági szempontból is hasznos tanácsokat nyújtva, biztosítva a megfelelő kódminőségét. A natív komponensben [Valgrind](https://www.valgrind.org/)-ot fogunk használni a memóriakezelés ellenőrzésére, és [AFL](https://github.com/google/AFL)-t fuzzolásra.
 
 A biztonság megvalósításához követni fogjuk a különböző keretrendszerek által ajánlott eljárásokat. A frontendet megvalósító Angular keretrendszer és a backendet megvalósító .NET keretrendszer is rendelkezik Security Guideline-okkal. Ezeket követve törekszünk az alkalmazásunk biztonsági szintjének növelésére.
 * Angular Security: [https://angular.io/guide/security](https://angular.io/guide/security)
