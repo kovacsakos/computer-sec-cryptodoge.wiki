@@ -1,5 +1,3 @@
-# Dokumentáció
-
 ## Backend
 
 ### Környezet
