@@ -6,7 +6,7 @@ A backend ASP.NET Core web API, a .net 5 A fejlesztéshez Visual Studio 2019-et 
 Az adatbázis MS SQL, fejlesztéshez MS SQL Server Express LocalDb funkcióját használtunk, amely kezeléséhez a Microsoft SQL Server Management Studio program segítségét vettük igénybe. A teszteléshez In Memory adatbázist használtunk.
 
 ### Adatbázis elérés
-Az adatbázist C# kódból Entity Framework Core segítségével érjünk el. Nem használunk hagyományos SQL query-ket csak LINQ-t az EF-n keresztül. Ezzel a módszerrel az SQL injection támadások elkerülhetők.
+Az adatbázist C# kódból Entity Framework Core segítségével érjünk el. Nem használunk hagyományos SQL query-ket csak LINQ-t az EF-n keresztül. Ezzel a módszerrel az SQL injection támadások elkerülhetők. Az séma kezelésére EF Code First megoldást használunk, azaz az a C# kódon végzett módosításokból migrációs SQL scriptet generálunk és frissítjük az adatbázist, ha szükséges.
 
 ### Logolás
 A backend oldali logoláshoz az NLog könyvtárat használtuk. Alapvetően fájlba és konzolra logolunk, kivétel esetén minden fontos részletet naplózunk.
