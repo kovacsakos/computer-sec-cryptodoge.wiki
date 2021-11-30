@@ -21,3 +21,39 @@ Az alkalmazás kliens részét az Angular keretrendszer segítségével készít
 
 ### Felépítés
 Minden, a felületen megtalálható oldalhoz külön Angular komponens használtunk. Ezek forráskódja az _src/app/components_ könyvtárban található. Az Openapi által generált állományok az _generated/client_ könyvtárban kaptak helyet.
+
+## Parser
+
+### Fordítás
+A forráskód fordításához szükségesek a forrásfájlok, illetve a makefile. A g++ fordító szükséges a fordításhoz.
+A dll fordításához a platform függvényében a következő paracsokat kell kiadni:
+* windows: a make dll-windows
+* linuxon: a make dll
+
+Végrehajtható fordításhoz a következő parancsokat kell kiadni az egyes platformokon:
+* windows: make exe-windows
+* linux: make exe
+	
+### Használat
+A parsert dinamikusan csatolt könyvtárként kell importálni az adott technológiához megfelelő módszerrel,
+majd meghívni az importCaffAsJsonFromString metódust, amely natív karaktertömböt ad majd vissza, és paraméterül
+várja a feldolgozandó bájttömböt, illetve annak hosszát. A visszaadott tömböt fel kell szabadítani az alkalmazás megfelelő freeNativeMem függvényével.
+A visszaadott karaktertömb JSON formátumban tartalmazza a beolvasott fájlt.
+	
+### Architektúra
+A program a CaffImport namespace-ben található függvényekkel, és osztályokkal olvassa be a paraméterül kapott bájttömböt. Az alkalmazás
+először átolvassa a kapott tömböt egy belső STL tárolóba, majd iterátorok segítségével beolvassa egy belső formátumba, a CAFF fájl
+struktúrájának megfelelően, miután JSON-ná alakítja, és visszatér azzal.
+
+### Fuzzing
+A parsert AFL fuzzerrel teszteltük:
+
+![fuzzing results](https://github.com/kovacsakos/computer-sec-cryptodoge/blob/main/docs/images/fuzzing_final.PNG)
+
+A fuzzolás során több hibát is kaptunk, azonban ezeket javítottuk miután a std::ifstream helyett az alkalmazás indulásakor már a parser beolvassa a teljes, paraméterben megadott méretű bemenetet egy STL tárolóba, majd iterátorok segítségével dolgozza azt fel.
+
+### Memory leak vizsgálat
+
+A memóriaszivárgás vizsgálatára valgrindet használtunk, amely nem talált memóriaszivárgást:
+
+![valgrind results](https://github.com/kovacsakos/computer-sec-cryptodoge/blob/main/docs/images/valgrind.png)
