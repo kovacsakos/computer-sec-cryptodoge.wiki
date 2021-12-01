@@ -17,7 +17,7 @@ A felhasználókezelésre a Microsoft.AspNetCore.Identity könyvtárat használj
 ### Tesztelés
 A teszteléshez az NUnit keretrendszert használunk. Külön tesztesetek vannak a projektekhez. A DAL.UnitTests és a BLL.UnitTests, valamint a ParserService.UnitTests projektek a szolgáltatásokhoz (adatlekérés és üzleti logika) tartalmaznak Unit teszteket. A Server.Tests projektbe integrációs tesztek kerültek.
 
-TODO: Kép beszúrása
+![Sikeres tesztek](https://github.com/kovacsakos/computer-sec-cryptodoge/blob/main/docs/images/backend_tests.png)
 
 ## Frontend
 Az alkalmazás kliens részét az Angular keretrendszer segítségével készítettük el. A felületen megjelenő vezérlőkhöz, ikonokhoz a PrimeNG könyvtárat használtuk fel. Az API hívásokat automatikusan generált Service osztályokon keresztül végezzük. A generáláshoz az OpenApiTool eszközt használjuk. (Ez alól a CAFF letöltés végpont kivétel, mert az eszköz nem jól generálja).
@@ -35,22 +35,33 @@ Az Angular alkalmazás az _src/frontend/cryptodoge-spa_ mappában található, a
 Minden, a felületen megtalálható oldalhoz külön Angular komponens használtunk. Ezek forráskódja az _src/app/components_ könyvtárban található. Az Openapi által generált állományok az _generated/client_ könyvtárban kaptak helyet.
 
 #### Regisztráció
-TODO: Kép, captcháról írni
+A felhasználó az alábbi felületen regisztrálhat, a követelményekben leírt módon a form Google Captcha-val védett.
+
+![Regisztációs felület](https://github.com/kovacsakos/computer-sec-cryptodoge/blob/main/docs/images/register.png)
 
 #### Belépés
-TODO: Kép, captcháról írni
+A belépéshez is szükséges a captcha kitöltése, továbbá 5 sikertelen bejelentkezés után a felhasználó 5 percre kitiltásra kerül.
+
+![Belépés](https://github.com/kovacsakos/computer-sec-cryptodoge/blob/main/docs/images/login.png)
 
 #### Főoldal
-TODO, kép is van
+A főoldalon jelennek meg a feltöltött CAFF fájlok, amik a tartalmuk szerint animálódnak. A felhasználó kereshet tagek és caption alapján, illetve letöltheti az adott CAFF fájlt. Minden fájlhoz részletes nézet is elérhető a _Details_ gombra kattintva.
+
+![CAFF főoldal](https://github.com/kovacsakos/computer-sec-cryptodoge/blob/main/docs/images/caff_home.png)
 
 #### CAFF részletes nézet
-TODO, kép is van
+
+A részletes nézeten láthatóak a CAFF fájl alapadatai, és a hozzá tartozó kommentek is.
+
+![CAFF részletes nézet](https://github.com/kovacsakos/computer-sec-cryptodoge/blob/main/docs/images/caff_detail.png)
 
 #### Admin funkciók
-TODO, kép is van
 
+Az adminisztrátor jogkörrel rendelkező felhasználóknak lehetőség van a főoldalon a CAFF listában elemeket törölni, továbbá egy adott CAFF-hoz tartozó részletes nézeten kommentet szerkeszteni, szükség esetén törölni.
 
+![CAFF törlése](https://github.com/kovacsakos/computer-sec-cryptodoge/blob/main/docs/images/admin_caff_delete.png)
 
+![Komment szerkesztése és törlése](https://github.com/kovacsakos/computer-sec-cryptodoge/blob/main/docs/images/admin_comment_edit_delet.png)
 
 ## Parser
 
