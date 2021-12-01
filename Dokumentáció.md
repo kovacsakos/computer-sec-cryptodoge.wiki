@@ -70,3 +70,12 @@ A fuzzolás során több hibát is kaptunk, azonban ezeket javítottuk miután a
 A memóriaszivárgás vizsgálatára valgrindet használtunk, amely nem talált memóriaszivárgást:
 
 ![valgrind results](https://github.com/kovacsakos/computer-sec-cryptodoge/blob/main/docs/images/valgrind.png)
+
+## CI rendszer
+
+A CI rendszert GitHub Action jobok segítségével valósítottuk meg, ezeknek a yaml leírói a _.github/workflows_ mappában találhatóak. A statikus kód analízishez a SonarCloud-ot vettük igénybe. A különböző komponensekhez tartozó Sonar linkek az alábbiak:
+* [API](https://sonarcloud.io/project/overview?id=kovacsakos_computer-sec-cryptodoge_caff_api)
+* [Frontend](https://sonarcloud.io/project/overview?id=kovacsakos_computer-sec-cryptodoge_caff_spa)
+* [Parser](https://sonarcloud.io/project/overview?id=kovacsakos_computer-sec-cryptodoge_caff_parser)
+
+Ezek az ellenőrzések minden pull request mergelése előtt, majd a merge után is lefutnak a main branchen. A main branch védett, oda csak csapattársak által elfogadott kód mergelhető.
