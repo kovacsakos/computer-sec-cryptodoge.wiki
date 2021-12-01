@@ -17,6 +17,8 @@ A felhasználókezelésre a Microsoft.AspNetCore.Identity könyvtárat használj
 ### Tesztelés
 A teszteléshez az NUnit keretrendszert használunk. Külön tesztesetek vannak a projektekhez. A DAL.UnitTests és a BLL.UnitTests, valamint a ParserService.UnitTests projektek a szolgáltatásokhoz (adatlekérés és üzleti logika) tartalmaznak Unit teszteket. A Server.Tests projektbe integrációs tesztek kerültek.
 
+TODO: Kép beszúrása
+
 ## Frontend
 Az alkalmazás kliens részét az Angular keretrendszer segítségével készítettük el. A felületen megjelenő vezérlőkhöz, ikonokhoz a PrimeNG könyvtárat használtuk fel. Az API hívásokat automatikusan generált Service osztályokon keresztül végezzük. A generáláshoz az OpenApiTool eszközt használjuk. (Ez alól a CAFF letöltés végpont kivétel, mert az eszköz nem jól generálja).
 
@@ -32,7 +34,22 @@ Az Angular alkalmazás az _src/frontend/cryptodoge-spa_ mappában található, a
 ### Felépítés
 Minden, a felületen megtalálható oldalhoz külön Angular komponens használtunk. Ezek forráskódja az _src/app/components_ könyvtárban található. Az Openapi által generált állományok az _generated/client_ könyvtárban kaptak helyet.
 
+#### Regisztráció
+TODO: Kép, captcháról írni
+
 #### Belépés
+TODO: Kép, captcháról írni
+
+#### Főoldal
+TODO, kép is van
+
+#### CAFF részletes nézet
+TODO, kép is van
+
+#### Admin funkciók
+TODO, kép is van
+
+
 
 
 ## Parser
