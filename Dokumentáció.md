@@ -20,6 +20,15 @@ A teszteléshez az NUnit keretrendszert használunk. Külön tesztesetek vannak 
 ## Frontend
 Az alkalmazás kliens részét az Angular keretrendszer segítségével készítettük el. A felületen megjelenő vezérlőkhöz, ikonokhoz a PrimeNG könyvtárat használtuk fel. Az API hívásokat automatikusan generált Service osztályokon keresztül végezzük. A generáláshoz az OpenApiTool eszközt használjuk. (Ez alól a CAFF letöltés végpont kivétel, mert az eszköz nem jól generálja).
 
+### Frontend futtatása
+
+Az Angular alkalmazás az _src/frontend/cryptodoge-spa_ mappában található, a következő műveleteket ott kell végrehajtani:
+* _npm install_
+* Indítsuk el az API-t, hogy szerver publikálja az endpointokat a swagger.json-ben. Ez kell ahhoz, hogy első indításkor az Angular service-k generálódjanak
+* Első indításkor _npm start -- --port 4500_ paranccsal indítható az Angular app. Az _npm start_ előtt fut le a generátor parancs, automatikusan, amely létrehozza a _generated/client_ mappát.
+* Ha az API nem módosult, akkor további indításhoz már elég az _ng serve --port 4500_ parancs, ekkor a generátor nem fut le. Természetesen az előző pontban említett módon bármikor újragenerálhatóak a service-k. (Például az API változása esetén)
+
+
 ### Felépítés
 Minden, a felületen megtalálható oldalhoz külön Angular komponens használtunk. Ezek forráskódja az _src/app/components_ könyvtárban található. Az Openapi által generált állományok az _generated/client_ könyvtárban kaptak helyet.
 
