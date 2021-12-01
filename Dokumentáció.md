@@ -32,6 +32,9 @@ Az Angular alkalmazás az _src/frontend/cryptodoge-spa_ mappában található, a
 ### Felépítés
 Minden, a felületen megtalálható oldalhoz külön Angular komponens használtunk. Ezek forráskódja az _src/app/components_ könyvtárban található. Az Openapi által generált állományok az _generated/client_ könyvtárban kaptak helyet.
 
+#### Belépés
+
+
 ## Parser
 
 ### Fordítás
